@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="mb-4">{{ action }} Gym Class</h3>
+<div class="card border-secondary" style="max-width: 600px;">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+                <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}<small class="text-danger">{{ field.errors }}</small>{% endif %}
+                </div>
+            {% endfor %}
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary fw-bold">Save Class</button>
+                <a href="{% url 'manager_classes' %}" class="btn btn-outline-light ms-2">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

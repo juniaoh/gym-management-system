@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="mb-4">My Profile</h3>
+
+<div class="card" style="max-width: 600px;">
+    <div class="card-body">
+        <div class="mb-3">
+            <label class="form-label text-muted">Full Name</label>
+            <p class="fs-5">{{ user.name }}</p>
+        </div>
+        <div class="mb-3">
+            <label class="form-label text-muted">Email Address</label>
+            <p class="fs-5">{{ user.email }}</p>
+        </div>
+        <div class="mb-3">
+            <label class="form-label text-muted">Contact Number</label>
+            <p class="fs-5">{{ user.member_profile.contact|default:"Not provided" }}</p>
+        </div>
+        <div class="mb-3">
+            <label class="form-label text-muted">Join Date</label>
+            <p class="fs-5">{{ user.member_profile.join_date }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

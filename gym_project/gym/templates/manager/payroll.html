@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="mb-0">Payroll Management</h3>
+        <small class="text-muted">Background task powered by Celery + Redis</small>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'manager_payroll' %}" class="btn btn-outline-info fw-bold">
+            <i class="bi bi-arrow-clockwise"></i> Refresh
+        </a>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="generate_payroll" class="btn btn-primary fw-bold">
+                <i class="bi bi-cpu me-1"></i> Generate Payroll
+            </button>
+        </form>
+    </div>
+</div>
+
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }} alert-dismissible fade show d-flex align-items-center" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    <div>{{ message }}</div>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+
+<!-- Background Task Info Card -->
+<div class="card mb-4" style="border-left: 4px solid #0d6efd;">
+    <div class="card-body">
+        <h6 class="card-title fw-bold"><i class="bi bi-terminal me-2"></i>How it works</h6>
+        <p class="card-text text-muted mb-1">
+            Clicking <strong>Generate Payroll</strong> dispatches
+            <code>generate_payroll_reports_task</code> to the Celery worker via Redis.
+            Switch to your <strong>Celery terminal</strong> to see:
+        </p>
+        <pre class="bg-dark text-success rounded p-2 mb-0" style="font-size: 0.85rem;">
+[INFO/MainProcess] Task gym.tasks.generate_payroll_reports_task succeeded</pre>
+    </div>
+</div>
+
+<!-- Payroll Table -->
+<div class="card">
+    <div class="card-header fw-bold">
+        <i class="bi bi-table me-2"></i>Payroll Reports
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Trainer</th>
+                    <th>Report Month</th>
+                    <th>Total Hours</th>
+                    <th>Total Pay</th>
+                    <th>Generated On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in payrolls %}
+                <tr>
+                    <td>{{ report.trainer.user.name }}</td>
+                    <td>{{ report.report_month }}</td>
+                    <td>{{ report.total_hours|floatformat:1 }} hrs</td>
+                    <td>${{ report.total_pay|floatformat:2 }}</td>
+                    <td>{{ report.date }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-3">
+                        <i class="bi bi-inbox me-2"></i>No payroll reports yet. Click <strong>Generate Payroll</strong> to create them.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

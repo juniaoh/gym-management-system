@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Payroll Reports</h3>
+    <div class="d-flex">
+        <a href="{% url 'manager_reports' %}" class="btn btn-outline-info me-2 fw-bold">
+            <i class="bi bi-arrow-clockwise"></i> Refresh Table
+        </a>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="generate_payroll" class="btn btn-secondary fw-bold">
+                Generate Monthly Payroll
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Trainer</th>
+                    <th>Report Month</th>
+                    <th>Total Hours</th>
+                    <th>Total Pay</th>
+                    <th>Generated On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in payrolls %}
+                <tr>
+                    <td>{{ report.trainer.user.name }}</td>
+                    <td>{{ report.report_month }}</td>
+                    <td>{{ report.total_hours }}</td>
+                    <td>${{ report.total_pay }}</td>
+                    <td>{{ report.date }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center">No payroll reports generated yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

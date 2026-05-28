@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block auth_content %}
+<div class="auth-container card p-4">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold"><i class="bi bi-activity text-accent"></i> GYM LOGIN</h3>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary w-100 fw-bold mt-3">Login</button>
+    </form>
+    <div class="text-center mt-3">
+        <a href="{% url 'register' %}" class="text-secondary text-decoration-none">Don't have an account? Register</a>
+    </div>
+</div>
+{% endblock %}

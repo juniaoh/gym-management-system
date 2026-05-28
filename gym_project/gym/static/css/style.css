@@ -1,0 +1,146 @@
+body {
+    background-color: #121212;
+    color: #FFFFFF;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar {
+    background-color: #1A1A1A;
+    min-height: 100vh;
+    padding: 20px;
+    border-right: 1px solid #333;
+}
+
+.sidebar a {
+    color: #CFCFCF;
+    text-decoration: none;
+    display: block;
+    padding: 10px 15px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background-color: #242424;
+    color: #00BFFF;
+}
+
+.topbar {
+    background-color: #1A1A1A;
+    padding: 15px 20px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content-area {
+    padding: 30px;
+}
+
+.card {
+    background-color: #242424;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    border-bottom: 1px solid #333;
+    background-color: transparent;
+    font-weight: bold;
+}
+
+.table {
+    color: #CFCFCF;
+}
+
+.table th, .table td {
+    border-color: #333;
+}
+
+.table thead th {
+    border-bottom-color: #444;
+}
+
+.btn-primary {
+    background-color: #00BFFF;
+    border-color: #00BFFF;
+    color: #121212;
+}
+
+.btn-primary:hover {
+    background-color: #0099cc;
+    border-color: #0099cc;
+    color: #121212;
+}
+
+.btn-secondary {
+    background-color: #39FF14;
+    border-color: #39FF14;
+    color: #121212;
+}
+
+.btn-secondary:hover {
+    background-color: #2ecc10;
+    border-color: #2ecc10;
+    color: #121212;
+}
+
+.btn-danger {
+    background-color: #FF4C4C;
+    border-color: #FF4C4C;
+}
+
+.text-accent {
+    color: #00BFFF;
+}
+
+.text-success-accent {
+    color: #39FF14;
+}
+
+.form-control, .form-select {
+    background-color: #121212;
+    border: 1px solid #333;
+    color: #FFFFFF;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #1a1a1a;
+    border-color: #00BFFF;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+.auth-container {
+    max-width: 400px;
+    margin: 100px auto;
+}
+
+.text-muted {
+    color: #A0A0A0 !important;
+}
+.form-label, label {
+    color: #CFCFCF;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+.fs-5, h2.fw-bold {
+    color: #FFFFFF !important;
+}
+.modal-content {
+    background-color: #242424;
+    color: #FFFFFF;
+    border: 1px solid #444;
+}
+.modal-header {
+    border-bottom: 1px solid #444;
+}
+.modal-footer {
+    border-top: 1px solid #444;
+}

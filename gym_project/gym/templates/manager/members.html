@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Member Details Report</h3>
+    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addMemberModal">
+        <i class="bi bi-person-plus-fill me-1"></i> Add New Member
+    </button>
+</div>
+
+<!-- Add New Member Modal -->
+<div class="modal fade" id="addMemberModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" action="{% url 'add_member' %}">
+                {% csrf_token %}
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Member</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control bg-dark text-light border-secondary" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                        <input type="email" name="email" class="form-control bg-dark text-light border-secondary" placeholder="e.g. john@example.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password <span class="text-danger">*</span></label>
+                        <input type="password" name="password" class="form-control bg-dark text-light border-secondary" placeholder="Set a password for this member" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contact Number</label>
+                        <input type="text" name="contact" class="form-control bg-dark text-light border-secondary" placeholder="e.g. +1 555 000 0000">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" name="date_of_birth" class="form-control bg-dark text-light border-secondary">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card border-secondary">
+    <div class="card-body p-0">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Member Name</th>
+                    <th>Email</th>
+                    <th>Sub Status</th>
+                    <th>Join Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for data in member_data %}
+                <tr>
+                    <td class="align-middle">{{ data.member.user.name }}</td>
+                    <td class="align-middle text-muted">{{ data.member.user.email }}</td>
+                    <td class="align-middle">
+                        {% if data.subscription.status == 'Active' %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-danger">{{ data.subscription.status|default:"None" }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="align-middle">{{ data.member.join_date }}</td>
+                    <td class="align-middle">
+                        
+                        <button type="button" class="btn btn-sm btn-primary me-2" data-bs-toggle="modal" data-bs-target="#editModal{{ data.member.member_id }}">
+                            Edit Member
+                        </button>
+
+                        <div class="modal fade" id="editModal{{ data.member.member_id }}" tabindex="-1" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <form method="post" action="{% url 'edit_member' data.member.member_id %}">
+                                        {% csrf_token %}
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Edit Member - {{ data.member.user.email }}</h5>
+                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="mb-3">
+                                                <label>Full Name</label>
+                                                <input type="text" name="name" class="form-control bg-dark text-light border-secondary" value="{{ data.member.user.name }}" required>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label>Contact Number</label>
+                                                <input type="text" name="contact" class="form-control bg-dark text-light border-secondary" value="{{ data.member.contact|default:'' }}">
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label>Date of Birth</label>
+                                                <input type="date" name="date_of_birth" class="form-control bg-dark text-light border-secondary" value="{{ data.member.date_of_birth|date:'Y-m-d' }}">
+                                            </div>
+
+                                            {% if data.subscription %}
+                                            <div class="mb-3">
+                                                <label>Subscription Status</label>
+                                                <select name="status" class="form-select bg-dark text-light border-secondary">
+                                                    <option value="Active" {% if data.subscription.status == 'Active' %}selected{% endif %}>Active</option>
+                                                    <option value="Expired" {% if data.subscription.status == 'Expired' %}selected{% endif %}>Expired</option>
+                                                    <option value="Cancelled" {% if data.subscription.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                                                </select>
+                                            </div>
+                                            {% endif %}
+                                            
+                                            <small class="text-muted"><i class="bi bi-info-circle"></i> Email and Password cannot be modified by the manager.</small>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form method="post" action="{% url 'delete_member' data.member.member_id %}" class="d-inline" onsubmit="return confirm('Are you sure you want to completely delete {{ data.member.user.email }}? This action cannot be undone.');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted py-4">No members found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

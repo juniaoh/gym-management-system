@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="mb-4">Member Dashboard</h3>
+
+<div class="card mb-4">
+    <div class="card-header border-bottom border-secondary">Upcoming Classes</div>
+    <div class="card-body p-0">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Class Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Trainer</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in upcoming_classes %}
+                <tr>
+                    <td>{{ booking.gym_class.class_name }}</td>
+                    <td>{{ booking.gym_class.schedule_date }}</td>
+                    <td>{{ booking.gym_class.start_time|time:"h:i A" }}</td>
+                    <td>{{ booking.gym_class.trainer.user.name }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="text-center text-muted py-4">No upcoming classes booked.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header border-bottom border-secondary">Membership Status</div>
+    <div class="card-body">
+        {% if subscription %}
+        <div class="row text-center">
+            <div class="col-md-4 border-end border-secondary">
+                <p class="text-muted mb-1">Plan Name</p>
+                <h5 class="fw-bold text-white">{{ subscription.plan.plan_name }}</h5>
+            </div>
+            <div class="col-md-4 border-end border-secondary">
+                <p class="text-muted mb-1">Expiry Date</p>
+                <h5 class="fw-bold text-white">{{ subscription.end_date }}</h5>
+            </div>
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Status</p>
+                <h5 class="fw-bold {% if subscription.status == 'Active' %}text-success{% elif subscription.status == 'Cancelled' %}text-warning{% else %}text-danger{% endif %}">{{ subscription.status }}</h5>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-muted text-center mb-0">No active subscription. <a href="{% url 'member_subscription' %}">View Plans</a></p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header border-bottom border-secondary">Quick Actions</div>
+    <div class="card-body">
+        <a href="{% url 'book_class_list' %}" class="btn btn-primary fw-bold me-2">Book New Class</a>
+        <a href="{% url 'member_subscription' %}" class="btn btn-outline-light fw-bold">View Subscription</a>
+    </div>
+</div>
+{% endblock %}

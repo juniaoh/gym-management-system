@@ -1,0 +1,6 @@
+Django>=5.0.0
+mysqlclient>=2.2.0
+celery>=5.3.6
+redis>=5.0.1
+python-dotenv>=1.0.1
+eventlet>=0.35.2

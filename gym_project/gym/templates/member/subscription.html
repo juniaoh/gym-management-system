@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="mb-4 text-white">My Subscription</h3>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card border-secondary">
+            <div class="card-header border-bottom border-secondary fw-bold">Subscription History</div>
+            <div class="card-body p-0">
+                <table class="table table-dark table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Plan</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sub in subscriptions %}
+                        <tr>
+                            <td class="align-middle fw-bold text-accent">{{ sub.plan.plan_name }}</td>
+                            <td class="align-middle">{{ sub.start_date }}</td>
+                            <td class="align-middle">{{ sub.end_date }}</td>
+                            <td class="align-middle">
+                                {% if sub.status == 'Active' %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ sub.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center text-muted py-5">No subscriptions found in your history.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <h5 class="mb-3 text-white">Available Plans</h5>
+        {% for plan in plans %}
+        <div class="card border-secondary mb-3 shadow-sm" style="background-color: #1a1a1a;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="fw-bold mb-0 text-white">{{ plan.plan_name }}</h5>
+                        <small class="text-muted d-block mb-3">{{ plan.description }}</small>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <span class="fs-3 fw-bold text-accent">${{ plan.price }}</span>
+                    <span class="text-muted"> / {{ plan.duration }} days</span>
+                </div>
+                
+                <form method="post" action="{% url 'purchase_subscription' plan.plan_id %}" onsubmit="return confirm('Confirm purchase of the {{ plan.plan_name }} plan?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary w-100 fw-bold">Select Plan</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
